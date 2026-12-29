@@ -4,20 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Глеб Яценко | Backend Developer (.NET/C#)</title>
+    <title>Глеб Яценко | Tracking & Integration / Junior Backend</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
-            /* Современная темная палитра (Slate/Blue) */
             --bg-color: #0f172a;
             --card-bg: #1e293b;
+            --card-bg-hover: #243247;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --accent: #38bdf8;
-            --accent-hover: #7dd3fc;
+            --accent-soft: rgba(56, 189, 248, 0.12);
             --border-color: #334155;
         }
 
@@ -25,11 +28,10 @@
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
-            line-height: 1.6;
-            padding-bottom: 50px;
+            line-height: 1.65;
+            padding-bottom: 60px;
         }
 
-        /* Кастомные стили поверх Bootstrap */
         .text-accent {
             color: var(--accent) !important;
         }
@@ -38,17 +40,14 @@
             color: var(--text-muted) !important;
         }
 
-        .border-custom {
-            border-color: var(--border-color) !important;
-        }
-
         .section-title {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
             color: var(--text-main);
-            margin-bottom: 30px;
-            font-weight: bold;
+            margin-bottom: 24px;
+            font-weight: 700;
+            font-size: 1.35rem;
         }
 
         .section-title::after {
@@ -56,107 +55,143 @@
             height: 1px;
             background: var(--border-color);
             flex-grow: 1;
+            margin-left: 8px;
         }
 
-        /* Шапка и фото */
         header {
-            padding: 60px 0 40px 0;
+            padding: 56px 0 36px 0;
             border-bottom: 1px solid var(--border-color);
             margin-bottom: 40px;
         }
 
         .profile-img {
-            width: 180px;
-            height: 180px;
+            width: 156px;
+            height: 156px;
             border-radius: 50%;
             object-fit: cover;
-            border: 4px solid var(--accent);
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 24px rgba(56, 189, 248, 0.18);
         }
 
-        /* Контакты */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+        }
+
         .contact-link {
             color: var(--text-muted);
             text-decoration: none;
-            transition: all 0.3s ease;
-            font-size: 1.05rem;
-            display: flex;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
         }
 
         .contact-link:hover {
-            color: var(--accent);
+            color: var(--text-main);
+            border-color: var(--accent);
+            background-color: var(--card-bg-hover);
             transform: translateY(-2px);
         }
 
-        /* Навыки */
-        .skill-badge {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 10px 15px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            transition: border-color 0.3s ease;
-        }
-
-        .skill-badge:hover {
-            border-color: var(--accent);
-        }
-
-        /* Опыт работы */
-        .experience-card {
+        .info-card {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 25px;
-            transition: transform 0.3s ease;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
         }
 
-        .experience-card:hover {
-            transform: translateY(-3px);
+        .info-card:hover {
             border-color: #475569;
+            transform: translateY(-2px);
         }
 
-        .experience-card ul {
+        .info-card ul {
             padding-left: 1.2rem;
             margin-bottom: 0;
         }
 
-        .experience-card li {
+        .info-card li {
             color: var(--text-muted);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
-        .experience-card li::marker {
+        .info-card li::marker {
             color: var(--accent);
         }
 
-        /* Сертификаты */
+        .skill-group-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .skill-badge {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .date-pill {
+            background-color: rgba(148, 163, 184, 0.12);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
         .cert-card {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
             overflow: hidden;
             height: 100%;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
 
         .cert-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             border-color: var(--accent);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
         }
 
-        /* РАМКА ДЛЯ ИЗОБРАЖЕНИЙ: фикс масштабирования */
         .cert-img-wrapper {
             width: 100%;
-            height: 200px;
-            /* Фиксированная высота рамки */
+            height: 190px;
             background-color: #0b1120;
-            /* Более темный фон для пустых краев */
             display: flex;
             align-items: center;
             justify-content: center;
@@ -167,104 +202,163 @@
             max-width: 100%;
             max-height: 100%;
             object-fit: contain;
-            /* Изображение вписывается целиком, без обрезки */
         }
 
         .cert-info {
-            padding: 15px;
+            padding: 14px;
             text-align: center;
             border-top: 1px solid var(--border-color);
+        }
+
+        .meta-line {
+            color: var(--text-muted);
+            font-size: 0.92rem;
         }
     </style>
 </head>
 
 <body>
-
-    <div class="container" style="max-width: 1000px;">
+    <div class="container" style="max-width: 960px;">
 
         <header>
-            <div class="row align-items-center text-center text-md-start gap-4 gap-md-0">
+            <div class="row align-items-center text-center text-md-start g-4">
                 <div class="col-md-3 d-flex justify-content-center">
                     <img src="./me.png" alt="Глеб Яценко" class="profile-img">
                 </div>
                 <div class="col-md-9">
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        Открыт к предложениям · Удалённо (Full-time)
+                    </div>
                     <h1 class="fw-bold mb-1">Глеб Яценко</h1>
-                    <p class="fs-4 text-accent fw-semibold mb-3">Backend Developer (.NET/C#)</p>
+                    <p class="fs-5 text-accent fw-semibold mb-2">Tracking & Integration Specialist / Junior Backend</p>
+                    <p class="meta-line mb-3">
+                        <i class="fa-solid fa-location-dot me-1"></i> Владимир (GMT+3) &nbsp;·&nbsp;
+                        <i class="fa-solid fa-language me-1"></i> Английский: A1 (чтение документации, переписка с
+                        переводчиком)
+                    </p>
 
-                    <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-3 mt-2">
-                        <a href="https://t.me/NovaCript" class="contact-link"><i class="fa-brands fa-telegram fs-5"></i>
-                            Telegram</a>
-                        <a href="https://github.com/NovaCript" class="contact-link"><i
-                                class="fa-brands fa-github fs-5"></i> GitHub</a>
-                        <a href="mailto:novacript.dev@gmail.com" class="contact-link"><i
-                                class="fa-solid fa-envelope fs-5"></i> Email</a>
-                        <a href="https://linkedin.com/in/novacript" class="contact-link"><i
-                                class="fa-brands fa-linkedin fs-5"></i> LinkedIn</a>
-                        <a href="https://stepik.org/users/656103359/profile" class="contact-link"><i
-                                class="fa-solid fa-graduation-cap fs-5"></i> Stepik</a>
+                    <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2">
+                        <a href="https://t.me/novacript" target="_blank" rel="noopener" class="contact-link">
+                            <i class="fa-brands fa-telegram text-accent"></i> @novacript
+                        </a>
+                        <a href="https://github.com/NovaCript" target="_blank" rel="noopener" class="contact-link">
+                            <i class="fa-brands fa-github"></i> GitHub
+                        </a>
+                        <a href="mailto:novacript.dev@gmail.com" class="contact-link">
+                            <i class="fa-solid fa-envelope"></i> novacript.dev@gmail.com
+                        </a>
+                        <a href="https://stepik.org/users/656103359/profile" target="_blank" rel="noopener"
+                            class="contact-link">
+                            <i class="fa-solid fa-graduation-cap"></i> Stepik
+                        </a>
                     </div>
                 </div>
             </div>
         </header>
 
         <section id="about" class="mb-5">
-            <h2 class="section-title"><i class="fa-solid fa-user-astronaut text-accent"></i> О себе</h2>
-            <p class="fs-5 text-muted-custom">
-                Backend-разработчик с опытом перехода из Python-экосистемы (FastAPI, Django) в стек .NET.
-                Специализируюсь на создании масштабируемых систем, используя Clean Architecture и паттерн CQRS.
-                Имею опыт работы с реляционными базами данных. В работе использую Docker для контейнеризации и
-                оптимизации процессов разработки и развертывания.
-                Стремлюсь к постоянному развитию, активно изучаю новые технологии и практики в области
-                backend-разработки.
-            </p>
+            <h2 class="section-title"><i class="fa-solid fa-terminal text-accent"></i> О себе</h2>
+            <div class="info-card mb-0">
+                <p class="text-muted-custom mb-0">
+                    Специалист с техническим бэкграундом и практикой в бэкенд-разработке (Python, C# / .NET).
+                    Коммерческого опыта в штате IT не было — развивался через самостоятельное обучение,
+                    неоплачиваемые стартап-проекты и собственные pet-приложения. Понимаю устройство HTTP, URL,
+                    REST API, умею тестировать запросы через Postman и писать SQL-запросы. Быстро разбираюсь
+                    в новых инструментах и люблю докапываться до причины технических проблем.
+                </p>
+            </div>
         </section>
 
         <section id="skills" class="mb-5">
-            <h2 class="section-title"><i class="fa-solid fa-layer-group text-accent"></i> Навыки</h2>
-            <div class="d-flex flex-wrap gap-2">
-                <div class="skill-badge">C# / .NET 9</div>
-                <div class="skill-badge">ASP.NET Core</div>
-                <div class="skill-badge">EF Core</div>
-                <div class="skill-badge">CQRS / MediatR</div>
-                <div class="skill-badge">PostgreSQL</div>
-                <div class="skill-badge">RabbitMQ</div>
-                <div class="skill-badge">Redis</div>
-                <div class="skill-badge">Docker</div>
-                <div class="skill-badge">GitFlow</div>
+            <h2 class="section-title"><i class="fa-solid fa-layer-group text-accent"></i> Навыки и инструменты</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="info-card h-100 mb-0">
+                        <div class="skill-group-title">API, интеграции и тестирование</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="skill-badge">HTTP / URL</span>
+                            <span class="skill-badge">REST API</span>
+                            <span class="skill-badge">Postman</span>
+                            <span class="skill-badge">Swagger</span>
+                            <span class="skill-badge">JSON</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card h-100 mb-0">
+                        <div class="skill-group-title">Языки и бэкенд</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="skill-badge">Python (FastAPI, Django, Flask)</span>
+                            <span class="skill-badge">C# / .NET 9</span>
+                            <span class="skill-badge">ASP.NET Core</span>
+                            <span class="skill-badge">HTML / CSS / JS (базово)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card h-100 mb-0">
+                        <div class="skill-group-title">Базы данных</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="skill-badge">SQL</span>
+                            <span class="skill-badge">PostgreSQL</span>
+                            <span class="skill-badge">MySQL</span>
+                            <span class="skill-badge">EF Core / Dapper</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card h-100 mb-0">
+                        <div class="skill-group-title">Инструменты и окружение</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="skill-badge">Git / GitHub</span>
+                            <span class="skill-badge">Docker (базово)</span>
+                            <span class="skill-badge">Redis</span>
+                            <span class="skill-badge">Деплой на VPS</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section id="experience" class="mb-5">
-            <h2 class="section-title"><i class="fa-solid fa-briefcase text-accent"></i> Опыт работы</h2>
+        <section id="projects" class="mb-5">
+            <h2 class="section-title"><i class="fa-solid fa-code-branch text-accent"></i> Практика и проекты</h2>
 
-            <div class="experience-card">
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-2">
-                    <h4 class="fw-bold mb-0 text-main">Backend Developer (.NET/C#)</h4>
-                    <span class="badge bg-secondary text-light fs-6 mt-2 mt-md-0 px-3 py-2">Январь 2026 — Наст.
-                        время</span>
+            <div class="info-card">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-2">
+                    <h5 class="fw-bold mb-0 text-main">Учебные и pet-проекты (.NET / C#)</h5>
+                    <span class="date-pill">2026</span>
                 </div>
-                <h5 class="text-accent mb-3">Freelance</h5>
                 <ul>
-                    <li>Реализовал Clean Architecture и CQRS (.NET 9, MediatR), разделив ответственность между слоями.
-                    </li>
-                    <li>Организовал структуру хранения данных, внедрив паттерн Repository и Unit of Work.</li>
-                    <li>Провел рефакторинг «толстых» контроллеров, внедрив иерархию исключений и C# records.</li>
-                    <li>Автоматизировал документацию API через Swagger и добавил валидацию (FluentValidation).</li>
+                    <li>Разработка REST API на ASP.NET Core (.NET 9) с разделением слоёв (Clean Architecture, CQRS,
+                        MediatR).</li>
+                    <li>Документирование и проверка эндпоинтов через Swagger и Postman, настройка валидации
+                        (FluentValidation).</li>
+                    <li>Работа с базами данных через EF Core и Repository / Unit of Work.</li>
                 </ul>
             </div>
 
-            <div class="experience-card">
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-2">
-                    <h4 class="fw-bold mb-0 text-main">Backend Developer Python</h4>
-                    <span class="badge bg-secondary text-light fs-6 mt-2 mt-md-0 px-3 py-2">Сентябрь 2023 — Ноябрь
-                        2025</span>
+            <div class="info-card">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-2">
+                    <h5 class="fw-bold mb-0 text-main">Участие в неоплачиваемых стартап-проектах (Python)</h5>
+                    <span class="date-pill">2023</span>
                 </div>
-                <h5 class="text-accent mb-3">Project Work / Startups (Evoll, Froot, MeetMap)</h5>
+                <p class="text-accent small fw-semibold mb-2">Evoll, Froot, MeetMap — проектная практика без оформления
+                    в штат</p>
                 <ul>
-                    <li>Ускорил запуск MVP на 30% за счет проектирования расширяемых схем БД (FastAPI).</li>
-                    <li>Сократил время онбординга новых разработчиков в 2 раза через менторство и Code Review.</li>
-                    <li>Снизил время отклика API на 40% с помощью кэширования в Redis.</li>
-                    <li>Внедрил контейнеризацию (Docker), ускорив развертывание сервисов на 50%.</li>
+                    <li>Участие в разработке бэкенд-логики и API на FastAPI и Django.</li>
+                    <li>Проектирование таблиц и написание SQL-запросов для реляционных БД.</li>
+                    <li>Базовая работа с Redis и контейнеризацией приложений в Docker.</li>
+                </ul>
+            </div>
+
+            <div class="info-card mb-0">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-2">
+                    <h5 class="fw-bold mb-0 text-main">Ритуал Учет (Android)</h5>
+                    <span class="date-pill">Личный проект</span>
+                </div>
+                <ul>
+                    <li>Приложение для учёта заказов и рабочих задач (Kotlin, Jetpack Compose, Room).</li>
                 </ul>
             </div>
         </section>
